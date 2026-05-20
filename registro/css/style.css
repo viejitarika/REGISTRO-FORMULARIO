@@ -1,0 +1,18 @@
+.container {
+    margin: 30px auto;
+    max-width: 860px;
+}
+
+.seccion-titulo {
+    color: #c1121f;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.texto-requerido {
+    color: #c1121f;
+}
+
+.list-group-item {
+    font-size: 0.9rem;
+}

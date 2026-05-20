@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container">
+        <h2>Registro de Usuario</h2>
+        <p>Completa el formulario para crear tu cuenta.</p>
+        <hr>
+
+        <form action="backend" method="post" onsubmit="return validar()">
+
+            <!-- ── SECCIÓN: CUENTA ── -->
+            <h5 class="seccion-titulo">Datos de la cuenta</h5>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="username" class="form-label">Nombre de usuario <span class="texto-requerido">*</span></label>
+                    <input type="text" class="form-control" id="username">
+                    <div id="username-msg" class="form-text text-danger"></div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="password" class="form-label">Contraseña <span class="texto-requerido">*</span></label>
+                    <input type="password" class="form-control" id="password">
+                    <div id="password-msg" class="form-text text-danger"></div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="confirmar" class="form-label">Confirmar contraseña <span class="texto-requerido">*</span></label>
+                    <input type="password" class="form-control" id="confirmar">
+                    <div id="confirmar-msg" class="form-text text-danger"></div>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- ── SECCIÓN: DATOS PERSONALES ── -->
+            <h5 class="seccion-titulo">Datos personales</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="direccion" class="form-label">Dirección <span class="texto-requerido">*</span></label>
+                    <input type="text" class="form-control" id="direccion" placeholder="ej: MI CASITA 123">
+                    <div id="direccion-msg" class="form-text text-danger"></div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="comuna" class="form-label">Comuna <span class="texto-requerido">*</span></label>
+                    <select class="form-select" id="comuna">
+                       <option value="">-- Selecciona una comuna --</option>
+                        <option value="Valdivia">Valdivia</option>
+                        <option value="Futrono">Futrono</option>
+                        <option value="Lanco">Lanco</option>
+                        <option value="Los Lagos">Los Lagos</option>
+                        <option value="Mafil">Mafil</option>
+                        <option value="Paillaco">Paillaco</option>
+
+                        <option value="panguipulli">panguipulli</option>
+                        <option value="mariquina ">Mariquina </option>
+                    </select>
+                    <div id="comuna-msg" class="form-text text-danger"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="telefono" class="form-label">Número de teléfono <span class="texto-requerido">*</span></label>
+                    <input type="text" class="form-control" id="telefono" placeholder="Ej: 912345678">
+                    <div id="telefono-msg" class="form-text text-danger"></div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="url" class="form-label">Red social</label>
+                    <input type="text" class="form-control" id="url" placeholder="ej: instagram.com/@miusuario">
+                    <div id="url-msg" class="form-text text-danger"></div>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- ── SECCIÓN: AFICIONES ── -->
+            <h5 class="seccion-titulo">Aficiones / Pasatiempos</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="hobby" class="form-label">Agregar afición <span class="texto-requerido">*</span></label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="hobby" placeholder="Ej: Fútbol, Leer...">
+                        <button onclick="agregarAficion()" class="btn btn-secondary" type="button">Agregar</button>
+                    </div>
+                    <div id="hobby-msg" class="form-text text-danger"></div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Aficiones ingresadas</label>
+                    <ul id="hobby-list" class="list-group"></ul>
+                </div>
+            </div>
+
+            <hr>
+
+            <button type="submit" class="btn btn-primary my-3">Registrarse</button>
+            <button type="reset" class="btn btn-secondary my-3" onclick="limpiarFormulario()">Limpiar</button>
+
+            <!-- Banner de éxito -->
+            <div id="banner-exito" class="alert alert-success mt-3" style="display:none;">
+                ✅ ¡Registro exitoso! Bienvenido/a.
+            </div>
+
+        </form>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
